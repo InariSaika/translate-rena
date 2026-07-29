@@ -64,23 +64,26 @@ export default async function HomePage() {
             </div>
             <div className="category-tabs" aria-label="作品分类">
               {categories.map((category) => (
-                <a key={category.id} href={`#${category.id}`}>{category.name}</a>
+                <a key={category.id} href={`/category/${category.id}`}>{category.name}</a>
               ))}
             </div>
           </div>
 
           {categories.map((category) => {
-            const categoryWorks = featured.filter((work) => work.categoryId === category.id);
+            const categoryWorks = featured.filter((work) => work.categoryId === category.id).slice(0, 3);
             if (!categoryWorks.length) return null;
             return (
               <section className="category-section" id={category.id} key={category.id}>
                 <div className="category-heading">
-                  <h3>{category.name}</h3>
-                  <p>{category.description}</p>
+                  <div>
+                    <h3>{category.name}</h3>
+                    <p>{category.description}</p>
+                  </div>
+                  <a href={`/category/${category.id}`}>查看全部</a>
                 </div>
                 <div className="work-grid">
                   {categoryWorks.map((work) => (
-                    <article className="work-card" key={work.id}>
+                    <a className="work-card" href={`/work/${work.id}`} key={work.id}>
                       <div>
                         <div className="card-meta">
                           <span>{categoryMap[work.categoryId]?.name || "未分类"}</span>
@@ -98,7 +101,7 @@ export default async function HomePage() {
                           <span className="tag" key={tag}>{tag}</span>
                         ))}
                       </div>
-                    </article>
+                    </a>
                   ))}
                 </div>
               </section>
