@@ -3,153 +3,198 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>译作档案</title>
+    <meta
+      name="description"
+      content="个人翻译作品集，按类别展示文学、商务、本地化与字幕等译作。"
+    />
+    <title>翻译作品集</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">译</div>
-          <div>
-            <h1>译作档案</h1>
-            <p>分类收藏你的翻译作品</p>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="返回首页">
+        <span>译</span>
+        <strong id="siteName">翻译作品集</strong>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#works">作品</a>
+        <a href="#about">简介</a>
+        <button id="adminToggle" type="button">管理</button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="heroKicker">Portfolio</p>
+          <h1 id="heroTitle">把另一种语言里的光，稳稳带到中文里。</h1>
+          <p id="heroIntro">
+            这里收录我的翻译样本、项目片段与分类作品。你可以按领域查看译文，也可以打开单篇作品比较原文与译文。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#works">查看作品</a>
+            <a href="#about">联系与说明</a>
           </div>
         </div>
-
-        <div class="toolbar">
-          <button class="primary" id="newWorkBtn" type="button">新建作品</button>
-          <button id="newCategoryBtn" type="button">新建分类</button>
+        <div class="hero-panel" aria-label="作品统计">
+          <div>
+            <strong id="statWorks">0</strong>
+            <span>公开作品</span>
+          </div>
+          <div>
+            <strong id="statCategories">0</strong>
+            <span>作品分类</span>
+          </div>
+          <div>
+            <strong id="statWords">0</strong>
+            <span>译文字数</span>
+          </div>
         </div>
+      </section>
 
-        <nav class="category-list" id="categoryList" aria-label="作品分类"></nav>
+      <section class="section-band" id="works">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Selected Work</p>
+            <h2>作品</h2>
+          </div>
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="搜索标题、领域、标签或正文" />
+          </div>
+        </div>
+        <div class="category-tabs" id="categoryTabs" aria-label="作品分类"></div>
+        <div class="work-grid" id="workGrid"></div>
+      </section>
 
-        <div class="data-tools">
-          <button id="exportBtn" type="button">导出备份</button>
+      <section class="about-section" id="about">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 id="aboutTitle">关于译者</h2>
+        </div>
+        <div class="about-copy">
+          <p id="aboutText">
+            可在管理面板里替换这段简介：写你的翻译方向、语言组合、合作经验、擅长文本类型和联系方式。
+          </p>
+          <dl id="profileList"></dl>
+        </div>
+      </section>
+    </main>
+
+    <section class="admin-panel" id="adminPanel" aria-label="管理面板" hidden>
+      <div class="admin-head">
+        <div>
+          <p class="eyebrow">Admin</p>
+          <h2>管理内容</h2>
+        </div>
+        <div class="admin-actions">
+          <button id="newWorkBtn" type="button">新建作品</button>
+          <button id="newCategoryBtn" type="button">新建分类</button>
+          <button id="exportBtn" class="primary" type="button">导出公开数据</button>
           <label class="file-button">
-            导入备份
+            导入数据
             <input id="importInput" type="file" accept="application/json" />
           </label>
         </div>
-      </aside>
+      </div>
 
-      <main class="main">
-        <section class="topbar">
-          <div>
-            <p class="eyebrow" id="currentCategoryLabel">全部作品</p>
-            <h2 id="pageTitle">你的翻译书架</h2>
+      <div class="admin-layout">
+        <aside class="admin-list">
+          <h3>作品列表</h3>
+          <div id="adminWorkList"></div>
+        </aside>
+
+        <form class="editor" id="workForm">
+          <input id="workId" type="hidden" />
+          <div class="form-row two">
+            <label>
+              标题
+              <input id="titleInput" required />
+            </label>
+            <label>
+              分类
+              <select id="categorySelect" required></select>
+            </label>
           </div>
-          <div class="search-wrap">
-            <span aria-hidden="true">⌕</span>
-            <input id="searchInput" type="search" placeholder="搜索标题、作者、标签或正文" />
+          <div class="form-row two">
+            <label>
+              原作者 / 来源
+              <input id="authorInput" />
+            </label>
+            <label>
+              标签
+              <input id="tagsInput" placeholder="文学, 英译中, 精选" />
+            </label>
           </div>
-        </section>
-
-        <section class="overview" aria-label="统计">
-          <div>
-            <strong id="totalWorks">0</strong>
-            <span>作品</span>
+          <label>
+            展示摘要
+            <textarea id="summaryInput" rows="3"></textarea>
+          </label>
+          <div class="form-row two">
+            <label>
+              原文
+              <textarea id="sourceInput" rows="12"></textarea>
+            </label>
+            <label>
+              译文
+              <textarea id="translationInput" rows="12"></textarea>
+            </label>
           </div>
-          <div>
-            <strong id="totalCategories">0</strong>
-            <span>分类</span>
+          <div class="form-actions">
+            <label class="file-button subtle">
+              导入文本
+              <input id="textImportInput" type="file" accept=".txt,.md,text/plain,text/markdown" />
+            </label>
+            <button id="duplicateBtn" type="button">复制</button>
+            <button id="deleteBtn" class="danger" type="button">删除</button>
+            <button class="primary" type="submit">保存</button>
           </div>
-          <div>
-            <strong id="latestDate">-</strong>
-            <span>最近更新</span>
-          </div>
-        </section>
+        </form>
+      </div>
+    </section>
 
-        <section class="content-grid">
-          <div class="work-list-panel">
-            <div class="panel-head">
-              <h3>作品列表</h3>
-              <select id="sortSelect" aria-label="排序">
-                <option value="updatedDesc">最近更新</option>
-                <option value="titleAsc">标题 A-Z</option>
-                <option value="categoryAsc">分类</option>
-              </select>
-            </div>
-            <div class="work-list" id="workList"></div>
-          </div>
-
-          <article class="editor-panel" aria-label="作品编辑器">
-            <form id="workForm">
-              <input type="hidden" id="workId" />
-              <div class="form-row two">
-                <label>
-                  标题
-                  <input id="titleInput" type="text" placeholder="例如：海边的卡夫卡节选" required />
-                </label>
-                <label>
-                  分类
-                  <select id="categorySelect" required></select>
-                </label>
-              </div>
-
-              <div class="form-row two">
-                <label>
-                  原作者
-                  <input id="authorInput" type="text" placeholder="作者或来源" />
-                </label>
-                <label>
-                  标签
-                  <input id="tagsInput" type="text" placeholder="文学, 日译中, 已发布" />
-                </label>
-              </div>
-
-              <label>
-                简介
-                <textarea id="summaryInput" rows="3" placeholder="写一点作品背景、翻译说明或发布链接"></textarea>
-              </label>
-
-              <div class="form-row two text-columns">
-                <label>
-                  原文
-                  <textarea id="sourceInput" rows="14" placeholder="粘贴原文，也可以从下方导入文本文件"></textarea>
-                </label>
-                <label>
-                  译文
-                  <textarea id="translationInput" rows="14" placeholder="粘贴你的译文"></textarea>
-                </label>
-              </div>
-
-              <div class="form-actions">
-                <label class="file-button subtle">
-                  导入文本
-                  <input id="textImportInput" type="file" accept=".txt,.md,text/plain,text/markdown" />
-                </label>
-                <button id="duplicateBtn" type="button">复制作品</button>
-                <button id="deleteBtn" class="danger" type="button">删除</button>
-                <button class="primary" type="submit">保存作品</button>
-              </div>
-            </form>
-          </article>
-        </section>
-      </main>
-    </div>
+    <dialog id="workDialog">
+      <article class="work-detail">
+        <button class="close-button" id="closeWorkDialog" type="button" aria-label="关闭">×</button>
+        <p class="eyebrow" id="dialogCategory"></p>
+        <h2 id="dialogTitle"></h2>
+        <p id="dialogSummary"></p>
+        <div class="dialog-tags" id="dialogTags"></div>
+        <div class="parallel-text">
+          <section>
+            <h3>原文</h3>
+            <p id="dialogSource"></p>
+          </section>
+          <section>
+            <h3>译文</h3>
+            <p id="dialogTranslation"></p>
+          </section>
+        </div>
+      </article>
+    </dialog>
 
     <dialog id="categoryDialog">
-      <form method="dialog" id="categoryForm">
+      <form id="categoryForm" method="dialog">
         <h3 id="categoryDialogTitle">新建分类</h3>
         <label>
           分类名称
-          <input id="categoryNameInput" type="text" required />
+          <input id="categoryNameInput" required />
         </label>
         <label>
           描述
-          <textarea id="categoryDescInput" rows="3" placeholder="例如：文学短篇、商务稿件、字幕翻译"></textarea>
+          <textarea id="categoryDescInput" rows="3"></textarea>
         </label>
         <div class="dialog-actions">
-          <button class="danger ghost" value="delete" type="button" id="deleteCategoryBtn">删除分类</button>
-          <span class="dialog-spacer"></span>
-          <button value="cancel" type="button" id="cancelCategoryBtn">取消</button>
-          <button class="primary" value="confirm" type="submit">保存分类</button>
+          <button id="deleteCategoryBtn" class="danger" type="button">删除分类</button>
+          <span></span>
+          <button id="cancelCategoryBtn" type="button">取消</button>
+          <button class="primary" type="submit">保存</button>
         </div>
       </form>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./content.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
