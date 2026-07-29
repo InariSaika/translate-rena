@@ -2,12 +2,12 @@
   "profile": {
     "siteName": "你的名字 | 翻译作品集",
     "kicker": "Translator Portfolio",
-    "headline": "在语气、节奏和意思之间，找到准确的中文。",
-    "intro": "这里展示我的翻译样本与项目片段，涵盖文学、商务、本地化和字幕文本。每篇作品都可查看摘要、标签、原文与译文对照。",
+    "headline": "",
+    "intro": "",
     "aboutTitle": "关于译者",
     "aboutText": "把这里替换成你的个人简介：语言方向、服务领域、代表项目、合作方式、邮箱或社交链接。公开网站会优先呈现这段内容。",
     "facts": {
-      "语言方向": "英语 / 日语 / 其他语言 → 中文",
+      "语言方向": "日语  → 中文",
       "擅长领域": "文学文本、品牌内容、产品本地化、字幕翻译",
       "联系方式": "yourname@example.com"
     }
@@ -30,47 +30,27 @@
       "name": "本地化",
       "description": "产品界面、帮助中心、应用商店与用户邮件",
       "createdAt": "2026-07-30T00:00:00.000Z"
+    },
+    {
+      "id": "a272ea47-93aa-4d7f-93fb-92780ebfb411",
+      "name": "歌词",
+      "description": "",
+      "createdAt": "2026-07-29T19:20:00.017Z"
     }
   ],
   "works": [
     {
-      "id": "sample-literary-essay",
-      "categoryId": "literature",
-      "title": "文学散文节选",
-      "author": "Sample Author",
-      "tags": ["英译中", "散文", "语气保留"],
-      "summary": "一段偏抒情的文学文本，重点展示节奏、意象和中文可读性的处理。",
-      "source": "The city had folded itself into the rain, and every window seemed to hold a small, private weather.",
-      "translation": "雨把整座城市折进了自己的褶皱里，每一扇窗中都像藏着一小片私人的天气。",
-      "featured": true,
-      "createdAt": "2026-07-30T00:00:00.000Z",
-      "updatedAt": "2026-07-30T00:00:00.000Z"
-    },
-    {
-      "id": "sample-brand-copy",
-      "categoryId": "business",
-      "title": "品牌网站首页文案",
-      "author": "Client Sample",
-      "tags": ["品牌", "网站", "语气转写"],
-      "summary": "面向消费者的网站文案，重点处理信息密度、品牌调性和中文行动号召。",
-      "source": "Built for teams who need fewer meetings, clearer decisions, and a calmer way to move work forward.",
-      "translation": "为需要更少会议、更清晰决策和更从容推进工作的团队而打造。",
-      "featured": true,
-      "createdAt": "2026-07-30T00:00:00.000Z",
-      "updatedAt": "2026-07-30T00:00:00.000Z"
-    },
-    {
-      "id": "sample-product-ui",
-      "categoryId": "localization",
-      "title": "产品界面提示语",
-      "author": "Product Sample",
-      "tags": ["本地化", "UI", "简洁表达"],
-      "summary": "短文本本地化样本，强调清晰、自然和界面空间限制下的表达。",
-      "source": "Your changes are saved automatically. You can restore an earlier version from the history panel.",
-      "translation": "更改会自动保存。你可以在历史记录面板中恢复到早前版本。",
+      "id": "188c5edb-a0b8-4817-88f9-e1befa2810c0",
+      "categoryId": "a272ea47-93aa-4d7f-93fb-92780ebfb411",
+      "title": "Why?感情発表祭／浦島坂田船",
+      "author": "Lyric&Music：れるりり",
+      "tags": [],
+      "summary": "https://www.youtube.com/watch?v=HZ5Xbsp2mMg",
+      "source": "わっしょいわっしょいな ほらバカが来た\n今日も八つ当たり お疲れさん\n主語は暴走 目標は逃走\n「アタシは何も悪くないわ」\nわっしょいわっしょいな リプ巻き込みだ\n今日も冷笑 精が出ますな\n文章は荒廃 因果は崩壊\n流し流され 右へ倣え\n\n強い言葉を並べても\n弱さが透けて見えるのさ\n口外 後悔 先に立たぬなら\nそれ祭だ祭だ 幕開けだ\n\n歪 猥 わっしょいな 責任は背負いな\n父ちゃん母ちゃんの前で同じこと言えるか\n我が我がの迷子のサカナが\nWhy Why？ 合唱だ 感情発表祭\n\nわっしょいわっしょいな ほらタレコミだ\n嘘か真か知りもしなけりゃ\n空虚な妄想 正当化 常套\n「世界はアタシの為にある」\n\nデカいマスクを被るのは\n傷付くことが怖いから\n妨害 号外 叫び回るなら\nそれ祭だ祭だ ブチ上げだ\n\n歪 猥 わっしょいな 運命は背負いな\n爺ちゃん婆ちゃんの前でその言葉 言えるか\n惚れた腫れたが最後の肴だ\nWhy Why？ 合唱だ 感情発表祭\n\n歪 猥 わっしょいな 責任は背負いな\n父ちゃん母ちゃんの前で同じこと言えるか\n我が我がの迷子のサカナが\nWhy Why？ 合唱だ 感情発表祭\n歪 猥 わっしょいな 運命は背負いな\n爺ちゃん婆ちゃんの前でその言葉 言えるか\n惚れた腫れたが最後の肴だ\nWhy Why？ 合唱だ 感情発表祭",
+      "translation": "嘿呀嘿呀 看啊笨蛋过来了\n今天也在到处迁怒 真是辛苦啦\n主语在暴走 目标已逃跑\n“人家可一点错都没有呀”\n嘿呀嘿呀 把评论也卷进混乱了\n今天也在冷嘲热讽 真够卖力呀\n言语荒废 因果崩溃\n随波逐流 向右看齐\n\n即使堆砌再强硬的词汇\n内心的软弱也已暴露无遗\n既然说出口的后悔也无济于事\n那就狂欢吧狂欢吧 祭典开幕啦\n\n歪 猥 嘿呀 承担自己的责任呀\n在爸爸妈妈面前也能说出同样的话吗\n唯我独尊迷失自我的鱼儿们\nWhy Why？来大合唱呀 感情发表祭！\n\n嘿呀嘿呀 看呀有人来告密了\n连是真是假都无从知晓\n空虚的妄想 行为正当化 惯用伎俩\n“世界是为我而存在的”\n\n戴上巨大的面具\n是因为害怕受到伤害\n如果妨碍他人大喊号外的话\n那就狂欢吧狂欢吧 热闹起来吧\n\n歪 猥 嘿呀 背负自己的命运呀\n在爷爷奶奶面前也能说出那些话语吗\n风花雪月的八卦就是最后的下酒菜啦\nWhy Why？来大合唱呀 感情发表祭！\n\n歪 猥 嘿呀 承担自己的责任呀\n在爸爸妈妈面前也能说出同样的话吗\n唯我独尊迷失自我的鱼儿们\nWhy Why？来大合唱呀 感情发表祭！\n歪 猥 嘿呀 背负自己的命运呀\n在爷爷奶奶面前也能说出那些话语吗\n风花雪月的八卦就是最后的下酒菜啦\nWhy Why？来大合唱呀 感情发表祭！",
       "featured": false,
-      "createdAt": "2026-07-30T00:00:00.000Z",
-      "updatedAt": "2026-07-30T00:00:00.000Z"
+      "createdAt": "2026-07-29T19:22:56.673Z",
+      "updatedAt": "2026-07-29T19:22:56.673Z"
     }
   ]
 }
