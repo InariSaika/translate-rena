@@ -1,31 +1,42 @@
 # 翻译作品集
 
-这是一个纯前端的翻译作品集网站。首页面向访客展示作品，管理面板用于维护分类和作品。
+这是一个适合发布的作品集网站：
 
-## 使用方式
-
-直接双击打开 `index.html` 即可预览。点击右上角“管理”可以新增分类、作品、导入文本和导出数据。
-
-公开发布时，访客看到的是 `content.js` 里的默认公开内容。你可以把自己的简介、分类和作品写进 `content.js`，也可以先在管理面板里编辑，再导出 `portfolio-data.json`，把里面的数据复制进 `content.js`。
+- `/` 是公开作品集，访客只能浏览作品和译者简介。
+- `/admin` 是后台编辑入口，需要密码。
+- 后台点击“发布更新”后，会通过 GitHub API 修改仓库里的 `data/portfolio.json`。
+- Vercel 监听到 GitHub 更新后会重新部署，公开网页随之更新。
 
 ## 部署到 Vercel
 
-1. 新建一个 GitHub 仓库。
-2. 把本文件夹里的 `index.html`、`styles.css`、`app.js`、`content.js`、`README.md` 上传到仓库根目录。
-3. 在 Vercel 里导入这个仓库。
-4. Framework Preset 选择 `Other`，Build Command 留空，Output Directory 留空或填 `.`。
-5. 点击 Deploy。
+1. 新建 GitHub 仓库，把本文件夹里的所有文件上传到仓库根目录。
+2. 在 Vercel 导入这个仓库。
+3. Framework Preset 选择 `Next.js`。
+4. 在 Vercel 的 Environment Variables 添加：
 
-## 部署到 GitHub Pages
+| 名称 | 用途 |
+| --- | --- |
+| `ADMIN_PASSWORD` | 进入 `/admin` 的后台密码 |
+| `GITHUB_TOKEN` | GitHub fine-grained token，需要 Contents: Read and write 权限 |
+| `GITHUB_OWNER` | GitHub 用户名或组织名 |
+| `GITHUB_REPO` | 仓库名 |
+| `GITHUB_BRANCH` | 分支名，通常是 `main` |
+| `GITHUB_DATA_PATH` | 数据文件路径，默认 `data/portfolio.json` |
 
-1. 新建一个 GitHub 仓库。
-2. 把本文件夹里的文件上传到仓库根目录。
-3. 打开仓库 Settings -> Pages。
-4. Source 选择 `Deploy from a branch`。
-5. Branch 选择 `main` 和 `/root`，保存后等待发布。
+5. 部署完成后，把公开网址发给别人即可。后台地址是 `你的域名/admin`。
+
+## 后台编辑流程
+
+1. 打开 `/admin`。
+2. 输入 `ADMIN_PASSWORD`。
+3. 编辑网站信息、分类或作品。
+4. 点击“保存到草稿”。
+5. 点击“发布更新”。
+
+## 初始内容
+
+公开作品集内容保存在 `data/portfolio.json`。第一次上线前，可以直接修改这个文件里的名字、简介、分类和示例作品。
 
 ## 注意
 
-当前版本不需要后端，适合个人作品集。管理面板的编辑会先保存在当前浏览器里，不会自动写回 GitHub 或 Vercel。要让访客看到更新后的内容，需要把公开数据更新到 `content.js` 后重新部署。
-
-如果以后需要在线登录后直接上传并发布，可以在此基础上接入 Supabase、Vercel Blob、GitHub API 或数据库。
+这个版本没有用户注册系统，只有一个后台密码。请不要把 `ADMIN_PASSWORD` 和 `GITHUB_TOKEN` 写进代码或公开仓库，只放在 Vercel 的环境变量里。
